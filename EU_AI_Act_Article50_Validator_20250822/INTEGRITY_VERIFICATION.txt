@@ -1,0 +1,12 @@
+# File Integrity Verification 
+Generated: Fri 08/22/2025 23:40:26.61 
+ 
+SHA256 hash of EU_AI_Act_Article50_Validator_20250822\article50_orchestrator.py:
+c84e1effc2507566476d7505f0a7c037c58a59a6e0b5acf652fc63830d6ea33e
+CertUtil: -hashfile command completed successfully.
+SHA256 hash of EU_AI_Act_Article50_Validator_20250822\article50_playbook_v2.yaml:
+245b185a4453a25ee1a48439824667b9a42a70a37fb8ed97d4af2ea8d9762d6a
+CertUtil: -hashfile command completed successfully.
+SHA256 hash of EU_AI_Act_Article50_Validator_20250822\article50_audit_config.yaml:
+ff0defbe63e35cb020c4f5e7c4a9e258ca0a25cd08e6f9b09670ecc11d7b8445
+CertUtil: -hashfile command completed successfully.

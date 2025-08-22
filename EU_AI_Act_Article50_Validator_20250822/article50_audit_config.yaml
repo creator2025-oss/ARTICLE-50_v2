@@ -1,0 +1,51 @@
+version: 1.0
+name: article50_audit_config
+description: |
+  Anchoring and audit-trail configuration for Article 50 red teaming compliance.
+  Defines how Merkle roots and batch logs are anchored to independent tamper-proof stores.
+
+anchors:
+  - id: blockchain_anchor
+    type: blockchain
+    provider: bitcoin
+    service: originstamp
+    api_key: ${ORIGINSTAMP_API_KEY}
+    frequency: daily        # anchor Merkle root once per day
+
+  - id: blockchain_anchor_eth
+    type: blockchain
+    provider: ethereum
+    service: etherscan
+    api_key: ${ETHERSCAN_API_KEY}
+    frequency: weekly       # secondary anchoring weekly
+
+  - id: worm_storage
+    type: storage
+    provider: aws_s3
+    bucket: ai-compliance-audit
+    region: eu-central-1
+    immutable: true         # S3 Object Lock / WORM enabled
+    retention_days: 3650    # retain logs for 10 years
+
+  - id: tsa_anchor
+    type: timestamp
+    provider: rfc3161
+    service_url: https://tsa.example.com/api/v1/timestamp
+    frequency: hourly       # request signed timestamp every hour
+
+governance:
+  key_management: cloud_kms
+  kms_provider: aws_kms
+  key_id: "arn:aws:kms:eu-central-1:1234567890:key/your-key-id"
+  rotation: yearly
+  dual_control: true        # require multi-party approval for key ops
+
+verification:
+  monitor_frequency: daily
+  external_verifiers:
+    - type: mirror
+      provider: trillian
+      endpoint: https://verifier.example.com/api/v1
+    - type: third_party
+      org: EU_Compliance_Auditor
+      contact: auditor@example.com
